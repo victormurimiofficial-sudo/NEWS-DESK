@@ -7,3 +7,5 @@
 
 .calendar-widget{margin-top:24px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px;overflow:hidden}.calendar-widget-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:16px}.calendar-widget-head h2{font:600 19px Manrope;margin:8px 0}.calendar-widget-head p{font-size:11px;color:var(--muted);margin:0}.calendar-widget-head a{color:#d6a34e;text-decoration:none;font-size:10px;white-space:nowrap}.calendar-widget iframe{max-width:100%}.calendar-disclaimer{display:block;color:var(--muted);font-size:9px;margin-top:10px}.nd-tv-news-alert a{color:inherit;text-decoration:none}
 @media(max-width:620px){.auth-card{padding:27px 22px}.calendar-widget{padding:12px}.calendar-widget-head{align-items:flex-start;flex-direction:column}.calendar-widget-head a{white-space:normal}}
+
+.news-feed-status{font:9px 'DM Mono';letter-spacing:.08em;color:var(--muted);margin:14px 0 10px}
