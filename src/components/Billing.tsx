@@ -38,7 +38,15 @@ export default function Billing() {
     setBusy(false);await refresh();
   }
 
-  async function verifyPayment(invoiceId:string, transactionHash:string) {\n    if(!supabase)return;\n    setBusy(true);setMessage("Checking the confirmed TRON blockchain…");\n    const {data,error}=await supabase.functions.invoke("verify-tron-payment",{body:{invoice_id:invoiceId,transaction_hash:transactionHash}});\n    if(error)setMessage(error.message);\n    else if(data?.status==="confirmed"){setMessage("USDT TRC20 payment verified. Your subscription is active.");if(active?.invoice_id===invoiceId)setActive({...active,status:"confirmed"});}\n    else setMessage(data?.message??"Transfer is not confirmed yet. Try again shortly.");\n    setBusy(false);await refresh();\n  }\n\n  async function submitHash() {
+  async function verifyPayment(invoiceId:string, transactionHash:string) {
+    if(!supabase)return;
+    setBusy(true);setMessage("Checking the confirmed TRON blockchain…");
+    const {data,error}=await supabase.functions.invoke("verify-tron-payment",{body:{invoice_id:invoiceId,transaction_hash:transactionHash}});
+    if(error)setMessage(error.message);
+    else if(data?.status==="confirmed"){setMessage("USDT TRC20 payment verified. Your subscription is active.");if(active?.invoice_id===invoiceId)setActive({...active,status:"confirmed"});}
+    else setMessage(data?.message??"Transfer is not confirmed yet. Try again shortly.");
+    setBusy(false);await refresh();
+  }\n  async function submitHash() {
     if(!supabase||!active)return;
     setBusy(true);setMessage("");
     const {data,error}=await supabase.rpc("submit_payment_transaction",{p_invoice_id:active.invoice_id,p_tx_hash:hash.trim()});
