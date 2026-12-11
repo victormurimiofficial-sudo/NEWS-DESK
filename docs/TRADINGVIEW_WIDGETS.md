@@ -1,24 +1,27 @@
-# TradingView chart widgets
+# TradingView chart workspace and instrument news
 
-This module embeds TradingView's hosted chart widget, not the separately licensed Charting Library.
+The React workspace creates exactly 1, 2, 4 or 6 independent slots based on the selected layout. Slots start empty. Use the Add pair / instrument selector in each panel to choose an FX pair, metal, crypto asset, index or energy instrument. Changing layout preserves existing selections where possible.
 
-## Add to the React app
+## Integration
 
-Import `src/components/tradingview-workspace.css` once, then render:
+Import TradingViewWorkspace from src/components/TradingViewWorkspace and import src/components/tradingview-workspace.css once. Render TradingViewWorkspace with initialLayout set to 4, initialTheme set to dark and a newsItems array.
 
-```tsx
-import TradingViewWorkspace from "./components/TradingViewWorkspace";
-import "./components/tradingview-workspace.css";
+## News feed contract
 
-<TradingViewWorkspace initialLayout={4} initialTheme="dark" />
-```
+Pass an array of matching instrument news items with these fields:
+- symbol: exact TradingView symbol, e.g. OANDA:EURUSD
+- headline: news headline
+- publishedAt: ISO 8601 timestamp including timezone or UTC offset
+- source: optional publisher
+- url: optional article URL
+- id: optional stable identifier
 
-Features: 1/2/4/6 chart panels, editable symbols, timeframe selector, light/dark theme, responsive mobile stacking and TradingView attribution.
+The panel displays a pulsing alert and latest matching headline. The dashboard clock and publication time use the browser/device IANA timezone and locale.
 
-## Data and usage boundaries
+A live news provider is not bundled. Connect a licensed news API/server feed and map its instrument tags to the same TradingView symbols before passing newsItems. Do not present mock headlines as live news.
 
-The widget displays data available through TradingView's widget service. Availability and real-time/delayed status vary by symbol, exchange, region and provider agreements. The embedded widget is not a data API. Do not scrape it or use rendered values for AI analysis, alerts, backtesting or trade execution; those require a separately licensed feed/API. Check TradingView's current widget terms and commercial-use requirements before offering the product to paid subscribers.
+## Data and commercial use
 
-No private TradingView login, licence key or licence document is used by this integration.
+The chart embeds TradingView's hosted widget, not the separately licensed Charting Library. Widget quote availability and real-time/delayed status vary by symbol, exchange, region and provider agreements. The widget is not an API and must not be scraped for AI analysis, alerts, backtesting or execution; those need a separately licensed market-data API. Review TradingView's current widget and commercial-use terms before paid distribution.
 
 Official documentation: https://www.tradingview.com/widget/
