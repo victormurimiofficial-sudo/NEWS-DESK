@@ -1,15 +1,18 @@
-import React, { useEffect, useRef } from "react";
+import React,{useCallback,useEffect,useMemo,useState} from "react";
+import {supabase} from "../lib/supabase";
+type Event={id:string;title:string;currency:string;impact:string;date:string;forecast:string;previous:string;actual:string};
+type Payload={events:Event[];retrievedAt:string;stale:boolean};
+const currencies=["ALL","USD","EUR","GBP","JPY","AUD","NZD","CAD","CHF","CNY"];
+const fmt=(v:string)=>new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(v));
 export default function EconomicCalendar(){
- const host=useRef<HTMLDivElement>(null);
- useEffect(()=>{
-  if(!host.current)return;
-  host.current.innerHTML="";
-  const frame=document.createElement("div");frame.className="tradingview-widget-container";frame.style.width="100%";frame.style.height="680px";
-  const widget=document.createElement("div");widget.className="tradingview-widget-container__widget";widget.style.width="100%";widget.style.height="calc(100% - 32px)";
-  const script=document.createElement("script");script.src="https://s3.tradingview.com/external-embedding/embed-widget-events.js";script.async=true;
-  script.innerHTML=JSON.stringify({colorTheme:"dark",isTransparent:false, width:"100%",height:"100%",locale:"en",importanceFilter:"-1,0,1",countryFilter:"us,eu,gb,jp,cn,ca,au,nz,ch"});
-  frame.append(widget,script);host.current.appendChild(frame);
-  return()=>{if(host.current)host.current.innerHTML="";};
- },[]);
- return <div className="calendar-widget"><div className="calendar-widget-head"><div><span className="eyebrow">GLOBAL MACRO EVENTS</span><h2>Economic calendar</h2><p>TradingView event embed, with Forex Factory as the external forex calendar reference.</p></div><div className="calendar-source-links"><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noreferrer">Forex Factory calendar ↗</a><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noreferrer">TradingView calendar ↗</a></div></div><div ref={host}/><small className="calendar-disclaimer">Third-party calendar embed. Event schedules can change; verify high-impact events with the original source.</small></div>;
+ const [payload,setPayload]=useState<Payload|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[currency,setCurrency]=useState("ALL"),[impact,setImpact]=useState("ALL"),[range,setRange]=useState("week");
+ const load=useCallback(async()=>{setLoading(true);setError("");const {data,error:e}=await supabase.functions.invoke("market-news",{body:{action:"calendar"}});if(e||data?.error){setError(data?.detail||e?.message||"Calendar unavailable");setLoading(false);return;}setPayload(data as Payload);setLoading(false);},[]);
+ useEffect(()=>{void load();const id=window.setInterval(()=>void load(),300000);return()=>window.clearInterval(id);},[load]);
+ const events=useMemo(()=>{const now=Date.now(),end=now+(range==="today"?86400000:604800000);return(payload?.events??[]).filter(e=>{const t=Date.parse(e.date);return t>=now-43200000&&t<=end&&(currency==="ALL"||e.currency===currency)&&(impact==="ALL"||e.impact===impact);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));},[payload,currency,impact,range]);
+ const days=useMemo(()=>events.reduce<Record<string,Event[]>>((a,e)=>{const k=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"short",day:"numeric"}).format(new Date(e.date));(a[k]??=[]).push(e);return a;},{}),[events]);
+ return <section className="calendar-widget ff-calendar"><div className="calendar-widget-head"><div><span className="eyebrow">FOREX FACTORY · ECONOMIC DATA</span><h2>Economic calendar</h2><p>Forex releases, central-bank speakers and market-moving events.</p></div><div className="ff-calendar-meta"><i className="ff-live-dot"/>{loading?"UPDATING":payload?.stale?"SOURCE MAY BE OUTDATED":"SOURCE CONNECTED"}<a href="https://www.forexfactory.com/calendar" target="_blank" rel="noreferrer">OPEN FOREX FACTORY ↗</a></div></div>
+ <div className="ff-calendar-controls"><label>WINDOW<select value={range} onChange={e=>setRange(e.target.value)}><option value="today">Next 24 hours</option><option value="week">Next 7 days</option></select></label><label>CURRENCY<select value={currency} onChange={e=>setCurrency(e.target.value)}>{currencies.map(c=><option key={c}>{c}</option>)}</select></label><label>IMPACT<select value={impact} onChange={e=>setImpact(e.target.value)}><option value="ALL">All impact</option><option>High</option><option>Medium</option><option>Low</option></select></label><button className="ff-refresh" onClick={()=>void load()} disabled={loading}>{loading?"Refreshing…":"↻ Refresh"}</button></div>
+ {payload?.stale&&<div className="ff-feed-warning">The upstream event window appears outdated. Confirm event timing with Forex Factory before trading.</div>}{error&&<div className="ff-feed-warning">{error} <button onClick={()=>void load()}>Retry</button></div>}{loading&&!payload&&<div className="ff-empty">Loading Forex Factory events…</div>}{!loading&&!error&&!events.length&&<div className="ff-empty">No matching events in this time window.</div>}
+ {Object.entries(days).map(([day,rows])=><div className="ff-day" key={day}><div className="ff-day-heading"><span>{day}</span><small>{rows.length} EVENTS</small></div>{rows.map(e=><article className="ff-event" key={e.id}><div className="ff-event-time"><strong>{new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit"}).format(new Date(e.date))}</strong><small>{fmt(e.date)}</small></div><span className={`ff-impact ff-impact-${e.impact.toLowerCase()}`}>{e.impact}</span><div className="ff-event-name"><strong>{e.title}</strong><small>{e.currency} · FOREX FACTORY</small></div><div className="ff-event-values"><span><small>ACTUAL</small><b>{e.actual||"—"}</b></span><span><small>FORECAST</small><b>{e.forecast||"—"}</b></span><span><small>PREVIOUS</small><b>{e.previous||"—"}</b></span></div></article>)}</div>)}
+ <div className="ff-calendar-foot">SOURCE: FOREX FACTORY · FETCHED {payload?.retrievedAt?fmt(payload.retrievedAt):"—"} · TIMES SHOWN IN YOUR DEVICE TIMEZONE</div></section>;
 }
