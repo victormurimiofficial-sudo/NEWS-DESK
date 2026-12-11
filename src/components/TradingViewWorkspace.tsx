@@ -14,10 +14,12 @@ function Chart({symbol,interval,theme}:{symbol:string;interval:Interval;theme:"l
  },[symbol,interval,theme,id]);return <div ref={host} className="nd-tv-chart-host"/>;
 }
 function localTime(value:string,withDate=false){const date=new Date(value);if(Number.isNaN(date.getTime()))return "Time unavailable";return new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",...(withDate?{month:"short",day:"2-digit"}:{})}).format(date);}
-export default function TradingViewWorkspace({initialLayout=4,initialTheme="dark",newsItems=[]}:{initialLayout?:1|2|4|6;initialTheme?:"light"|"dark";newsItems?:InstrumentNews[]}) {
+export default function TradingViewWorkspace({initialLayout=4,initialTheme="dark",newsItems=[],onLayoutChange}:{initialLayout?:1|2|4|6;initialTheme?:"light"|"dark";newsItems?:InstrumentNews[];onLayoutChange?:(value:1|2|4|6)=>void}) {
  const [layout,setLayout]=useState<1|2|4|6>(initialLayout);const [interval,setInterval]=useState<Interval>("15");const [theme,setTheme]=useState<"light"|"dark">(initialTheme);const [slots,setSlots]=useState<Array<Instrument|null>>(()=>Array.from({length:initialLayout},()=>null));const [now,setNow]=useState(()=>new Date());
+ useEffect(()=>{setTheme(initialTheme);},[initialTheme]);
+ useEffect(()=>{setLayout(initialLayout);setSlots(old=>Array.from({length:initialLayout},(_,i)=>old[i]??null));},[initialLayout]);
  useEffect(()=>{const timer=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(timer);},[]);
- const changeLayout=(next:1|2|4|6)=>{setLayout(next);setSlots(old=>Array.from({length:next},(_,i)=>old[i]??null));};
+ const changeLayout=(next:1|2|4|6)=>{setLayout(next);setSlots(old=>Array.from({length:next},(_,i)=>old[i]??null));onLayoutChange?.(next);};
  const choose=(index:number,symbol:string)=>{const found=instruments.find(x=>x.symbol===symbol)??null;setSlots(old=>old.map((x,i)=>i===index?found:x));};
  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
  return <section className={"nd-tv-workspace nd-tv-"+theme}>
