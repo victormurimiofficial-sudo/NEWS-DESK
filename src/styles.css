@@ -186,3 +186,10 @@
   .nd-tv-attribution{text-align:left;font-size:8px;line-height:1.5}
   .calendar-widget iframe{width:100%!important}
 }
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{font-family:'Plus Jakarta Sans',sans-serif}
+.brand-mark{width:34px;height:34px;border-radius:9px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:-.08em;background:linear-gradient(145deg,#e9b65f,#bd8433);box-shadow:0 5px 16px #c28b3c22}
+.side-brand .brand-mark{width:34px;height:34px}
+.landing-nav .brand,.landing-footer .brand{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.16em}
+.hero h1,.intro-section h2,.feature-section h2,.page-heading h1,.page-content>h1,.overview-banner h2,.auth-card h1{font-family:'Space Grotesk',sans-serif}
