@@ -18,7 +18,7 @@ Deno.serve(async (req: Request) => {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   if (!authorization || !url || !anonKey) return new Response(JSON.stringify({ error: "Authenticated session required" }), { status: 401, headers: cors });
 
-  let body: { symbols?: unknown };
+  let body: { symbols?: unknown; action?: unknown };
   try { body = await req.json(); } catch { return new Response(JSON.stringify({ error: "Invalid JSON body" }), { status: 400, headers: cors }); }
 
   if (body.action === "calendar") {
