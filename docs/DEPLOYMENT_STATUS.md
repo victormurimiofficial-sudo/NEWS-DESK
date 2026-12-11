@@ -8,7 +8,7 @@
 - Public API URL: `https://tjgedqmtjrywesnyonku.supabase.co`
 - Publishable key: configured in Vercel as `VITE_SUPABASE_ANON_KEY`; do not commit it.
 - Database migrations: core schema, security/signup defaults, TRC20 invoice workflow, admin role lookup.
-- Edge Function: `market-news`, JWT verification enabled.
+- Edge Functions: `market-news`, `verify-tron-payment`, and `ai-market-research` (JWT verification enabled).
 
 ## Vercel
 
@@ -29,7 +29,7 @@
 
 ## Payment workflow
 
-- Plans: Starter 39 USDT / 14 days; Monthly 69 USDT / 30 days; Two months 120 USDT / 60 days.
+- Plans: Starter 39 USDT / 14 days; Monthly 69 USDT / 30 days; Two months 120 USDT / 60 days; Annual 1,699 USDT / 365 days.
 - Network: TRON, USDT TRC20.
 - Invoice validity: 30 minutes.
 - Customers submit the 64-character transaction hash.
