@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<defs>
+ <linearGradient id="n" x1="25" y1="15" x2="105" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#35F0E7"/><stop offset=".48" stop-color="#08A6D8"/><stop offset="1" stop-color="#123D73"/></linearGradient>
+ <linearGradient id="g" x1="16" y1="20" x2="112" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE09A"/><stop offset=".5" stop-color="#DDA447"/><stop offset="1" stop-color="#8E5B21"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="64" cy="64" r="52" stroke="url(#g)" stroke-width="2.2" stroke-dasharray="48 8 28 8" opacity=".9"/>
+<path d="M25 92V35h12l52 56V36h14v57H91L39 37v55H25Z" fill="url(#n)" stroke="#6CF7F2" stroke-width="1.2" filter="url(#glow)"/>
+<path d="M44 21V12M84 23V10M105 49h10M14 77H5" stroke="#27DCE7" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M43 69V52m-4 4h8m20-6V34m-4 7h8m20 12V39m-4 5h8" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+<path d="M20 30l7-7 7 7M94 101l7 7 7-7" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
