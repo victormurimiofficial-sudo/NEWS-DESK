@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabase";
 
 type Plan = { id:string; name:string; price_usdt:number; duration_days:number|null; description:string|null };
 type Invoice = {
-  invoice_id:string; plan_id:string; plan_name:string; amount_usdt:number;
+  invoice_id:string; plan_id:string; plan_name:string; amount_usdt:number; transaction_hash?:string|null;
   network:string; token_contract:string; receiving_address:string; expires_at:string; status:string;
 };
 type SavedInvoice = { id:string; plan_id:string; amount_usdt:number; transaction_hash:string|null; status:string; created_at:string; expires_at:string|null };
@@ -53,7 +53,7 @@ export default function Billing() {
     setBusy(true);setMessage("");
     const {data,error}=await supabase.rpc("submit_payment_transaction",{p_invoice_id:active.invoice_id,p_tx_hash:hash.trim()});
     if(error)setMessage(error.message);
-    else {setMessage("Transaction hash submitted. Checking the TRON blockchain now…");setActive({...active,status:"submitted"});setHash("");await verifyPayment(active.invoice_id,hash.trim());}
+    else {setMessage("Transaction hash submitted. Checking the TRON blockchain now…");setActive({...active,status:"submitted",transaction_hash:hash.trim()});setHash("");await verifyPayment(active.invoice_id,hash.trim());}
     setBusy(false);await refresh();
   }
 
