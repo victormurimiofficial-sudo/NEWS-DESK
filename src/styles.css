@@ -9,3 +9,47 @@
 @media(max-width:620px){.auth-card{padding:27px 22px}.calendar-widget{padding:12px}.calendar-widget-head{align-items:flex-start;flex-direction:column}.calendar-widget-head a{white-space:normal}}
 
 .news-feed-status{font:9px 'DM Mono';letter-spacing:.08em;color:var(--muted);margin:14px 0 10px}
+
+
+/* Subscription and payment verification */
+.billing-module,.admin-payments{margin-top:22px}
+.billing-intro h2{font:600 23px Manrope;margin:10px 0}
+.billing-intro p,.muted-copy{max-width:760px;color:var(--muted);font-size:12px;line-height:1.75}
+.billing-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0}
+.billing-plan,.invoice-card,.admin-invoice{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+.billing-plan{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.plan-duration{font:9px 'DM Mono';letter-spacing:.14em;color:#d4a557}
+.billing-plan h3,.invoice-card h3,.admin-invoice h3{font:600 17px Manrope;margin:0}
+.plan-price{font:600 29px Manrope;letter-spacing:-.04em}
+.plan-price small{font:10px 'DM Mono';color:var(--muted)}
+.billing-plan p{color:var(--muted);font-size:11px;line-height:1.65;min-height:36px}
+.billing-plan .button{margin-top:auto}
+.billing-message{padding:12px 14px;border:1px solid var(--line);border-radius:6px;color:var(--text);font-size:12px}
+.invoice-card{margin-top:18px;border-color:#9c7840}
+.invoice-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.invoice-head h3{margin-top:7px}
+.invoice-status{display:inline-flex;padding:5px 8px;border-radius:4px;background:var(--panel2);color:var(--muted);font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.08em}
+.invoice-status.submitted{background:#47381e;color:#edc77f}
+.invoice-status.confirmed,.invoice-status.active{background:#173e35;color:#9be0c7}
+.invoice-status.expired,.invoice-status.rejected{background:#482a2a;color:#f2a5a5}
+.invoice-card dl{display:grid;gap:0;margin:0}
+.invoice-card dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:11px}
+.invoice-card dt{color:var(--muted)}
+.invoice-card dd{margin:0;overflow-wrap:anywhere}
+.wallet-address{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'DM Mono';font-size:11px}
+.copy-inline{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:4px;padding:5px 8px;font-size:10px}
+.submit-hash{display:flex;align-items:flex-end;gap:12px;margin-top:17px}
+.submit-hash label{flex:1;display:grid;gap:7px;color:var(--muted);font-size:11px}
+.submit-hash input{width:100%;padding:11px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--text);font:11px 'DM Mono'}
+.billing-warning{margin:16px 0 0;color:#d7ad6c;font-size:10px;line-height:1.7}
+.invoice-history{margin-top:28px}
+.invoice-list{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.invoice-row{display:grid;grid-template-columns:1fr 110px 100px 180px;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-size:11px}
+.invoice-row:last-child{border-bottom:0}
+.invoice-row small,.admin-invoice small{color:var(--muted);font-size:10px}
+.admin-invoice{margin:14px 0}
+.admin-user-id,.admin-hash{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.admin-hash{font-family:'DM Mono';color:var(--text)}
+.admin-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0}
+.admin-actions a{font-size:11px;color:#d9aa5d}
+@media(max-width:850px){.billing-plans{grid-template-columns:1fr}.billing-plan p{min-height:0}.invoice-row{grid-template-columns:1fr 100px}.invoice-row small{grid-column:1/-1}.submit-hash{align-items:stretch;flex-direction:column}.admin-actions{align-items:flex-start;flex-direction:column}}
