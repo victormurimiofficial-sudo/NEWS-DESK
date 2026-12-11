@@ -87,3 +87,102 @@
 .research-disclaimer{margin:0}
 @media(max-width:900px){.research-controls{grid-template-columns:1fr 1fr}.research-question{grid-column:1/-1}.research-controls>.button{grid-column:1/-1}}
 @media(max-width:560px){.research-controls{grid-template-columns:1fr}.research-question,.research-controls>.button{grid-column:auto}.research-result-head{flex-direction:column}}
+
+
+/* NEWS DESK responsive redesign pass — dark-first, mobile-native */
+@media(max-width:620px){
+  html,body,#root{width:100%;min-width:320px;overflow-x:hidden}
+  .landing-nav{height:62px;padding:0 16px}
+  .landing-nav .brand{font-size:11px;letter-spacing:.16em}
+  .landing-nav .brand-mark{width:30px;height:30px}
+  .landing-nav>.button{font-size:10px;padding:10px 12px}
+  .hero{height:calc(100svh - 62px);min-height:590px;max-height:none;padding:44px 22px 58px;align-items:center}
+  .hero-content{padding:0;max-width:100%;width:100%}
+  .hero .eyebrow{font-size:9px;letter-spacing:.13em}
+  .hero h1{font-size:clamp(43px,12vw,58px);line-height:.98;letter-spacing:-.07em;margin:23px 0}
+  .hero-content>p{font-size:14px;line-height:1.65;max-width:34ch}
+  .hero-actions{align-items:flex-start;flex-direction:column;gap:15px;margin-top:24px}
+  .hero-actions .button{width:100%;max-width:260px;min-height:48px}
+  .hero-meta{margin-top:42px;font-size:8px;gap:8px}
+  .hero-visual{inset:0;opacity:.34}
+  .planet-gold{width:150px;height:150px;left:84%;top:30%}
+  .planet-blue,.floating-card,.hero-crosshair{display:none}
+  .hero-orbit{width:440px;height:440px;left:85%;top:40%}
+  .orbit-two{width:560px;height:560px}
+  .hero-bottom{left:22px;right:22px;bottom:18px;font-size:7px}
+  .intro-section{padding:76px 22px}
+  .feature-section{padding:70px 22px}
+  .landing-footer{padding:24px 22px;display:grid;grid-template-columns:1fr;gap:12px}
+  .app-shell{display:block;padding-bottom:68px;min-height:100svh}
+  .sidebar,.sidebar:not(.sidebar-collapsed),.sidebar.sidebar-collapsed{
+    position:fixed;z-index:60;inset:auto 0 0;width:100%;height:64px;min-height:64px;
+    flex:0 0 64px;display:flex;flex-direction:row;align-items:center;justify-content:space-around;
+    gap:2px;padding:5px 6px calc(5px + env(safe-area-inset-bottom));overflow-x:auto;overflow-y:hidden;
+    background:rgba(9,14,22,.96);backdrop-filter:blur(18px);border:0;border-top:1px solid #263344;
+    box-shadow:0 -10px 30px #0003
+  }
+  .side-brand,.side-label,.sidebar-bottom{display:none!important}
+  .sidebar .nav-item{flex:1 0 42px;width:auto;min-width:38px;height:48px;margin:0;padding:5px 2px;display:flex;justify-content:center;align-items:center;border-radius:8px}
+  .sidebar .nav-item>span:last-child{display:none}
+  .sidebar .nav-icon{width:auto;font-size:18px}
+  .sidebar .nav-item.active{box-shadow:inset 0 2px #d9a24d;background:#172333;color:#f2f5f9}
+  .terminal-main{width:100%;min-width:0}
+  .terminal-topbar{height:56px;min-height:56px;padding:0 12px;gap:8px}
+  .topbar-left,.topbar-right{gap:8px}
+  .mobile-menu{display:none}
+  .crumb{font-size:8px;letter-spacing:.06em}
+  .crumb i{margin:0 4px}
+  .market-status{font-size:0}
+  .market-status i{width:7px;height:7px;margin:0}
+  .topbar-right .icon-button{width:34px;height:34px}
+  .signout-button{font-size:9px;padding:7px}
+  .page-content{padding:23px 12px 30px;width:100%;min-width:0}
+  .page-heading,.page-heading.compact{gap:12px;margin-bottom:18px}
+  .page-heading h1,.page-content>h1{font-size:clamp(25px,7vw,32px)}
+  .page-heading p,.page-subtitle{font-size:12px;line-height:1.55}
+  .provider-pill{font-size:8px;padding:7px 9px}
+  .news-feed-status{font-size:8px;line-height:1.5;overflow-wrap:anywhere}
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .module-card{min-width:0;min-height:138px}
+  .overview-banner{min-height:270px;padding:22px 18px}
+  .banner-art{right:-135px;opacity:.28}
+  .terminal-footer{padding:12px;gap:7px;font-size:8px}
+  .planner-card{padding:16px}
+  .billing-plans{grid-template-columns:1fr}
+  .invoice-card dl>div{grid-template-columns:105px minmax(0,1fr);gap:8px}
+  .settings-module{grid-template-columns:1fr}
+  .research-controls{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px}
+  .research-controls label,.research-controls input,.research-controls select{min-width:0}
+  .research-question,.research-controls>.button{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .nd-tv-workspace{gap:9px}
+  .nd-tv-toolbar{padding:11px;border-radius:10px;gap:10px}
+  .nd-tv-title strong{font-size:10px;letter-spacing:.04em}
+  .nd-tv-localclock{font-size:9px}
+  .nd-tv-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .nd-tv-controls label{min-width:0;display:grid;gap:5px;font-size:9px}
+  .nd-tv-controls select{width:100%;min-width:0;padding:8px 7px;font-size:11px}
+  .nd-tv-controls label:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+  .nd-tv-controls label:last-child select{width:50%}
+  .nd-tv-grid,.nd-tv-grid-2,.nd-tv-grid-4,.nd-tv-grid-6{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .nd-tv-grid-1{grid-template-columns:minmax(0,1fr)}
+  .nd-tv-panel{height:clamp(190px,29svh,260px);min-height:190px;border-radius:8px}
+  .nd-tv-grid-1 .nd-tv-panel{height:clamp(330px,52svh,480px)}
+  .nd-tv-panelbar{min-height:38px;padding:4px 6px;gap:4px;align-items:center}
+  .nd-tv-slotname{font-size:8px;line-height:1.2;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nd-tv-slot-actions{gap:3px;min-width:0;flex:1;justify-content:flex-end}
+  .nd-tv-panelbar select{width:100%;max-width:100%;min-width:0;padding:6px 3px;font-size:9px}
+  .nd-tv-clear{font-size:8px;padding:3px}
+  .nd-tv-empty-content{padding:8px;gap:6px}
+  .nd-tv-empty-content strong{font-size:10px}
+  .nd-tv-empty-content span:last-child{font-size:9px;line-height:1.35}
+  .nd-tv-plus{width:26px;height:26px;font-size:17px}
+  .nd-tv-news-alert{left:4px;right:4px;bottom:4px;padding:6px;gap:5px}
+  .nd-tv-news-copy{font-size:8px}
+  .nd-tv-news-copy small{font-size:7px}
+  .nd-tv-news-tag{font-size:7px}
+  .nd-tv-blink{width:6px;height:6px;flex-basis:6px}
+  .nd-tv-attribution{text-align:left;font-size:8px;line-height:1.5}
+  .calendar-widget iframe{width:100%!important}
+}
