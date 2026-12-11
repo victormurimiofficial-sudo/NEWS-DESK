@@ -46,7 +46,9 @@ export default function Billing() {
     else if(data?.status==="confirmed"){setMessage("USDT TRC20 payment verified. Your subscription is active.");if(active?.invoice_id===invoiceId)setActive({...active,status:"confirmed"});}
     else setMessage(data?.message??"Transfer is not confirmed yet. Try again shortly.");
     setBusy(false);await refresh();
-  }\n  async function submitHash() {
+  }
+
+  async function submitHash() {
     if(!supabase||!active)return;
     setBusy(true);setMessage("");
     const {data,error}=await supabase.rpc("submit_payment_transaction",{p_invoice_id:active.invoice_id,p_tx_hash:hash.trim()});
