@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TradingViewWorkspace, { type InstrumentNews } from "./components/TradingViewWorkspace";
 import { supabase } from "./lib/supabase";
 import EconomicCalendar from "./components/EconomicCalendar";
