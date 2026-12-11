@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 type Interval = "1"|"5"|"15"|"30"|"60"|"240"|"D"|"W"|"M";
 type Instrument = {symbol:string;label:string};
 export type InstrumentNews = {symbol:string;headline:string;publishedAt:string;source?:string;url?:string;id?:string};
+const defaultSymbols=["OANDA:EURUSD","OANDA:GBPUSD","OANDA:XAUUSD","BITSTAMP:BTCUSD","OANDA:USDJPY","NASDAQ:NDX"];
 const instruments:Instrument[]=[
 {symbol:"OANDA:EURUSD",label:"EUR/USD"},{symbol:"OANDA:GBPUSD",label:"GBP/USD"},{symbol:"OANDA:USDJPY",label:"USD/JPY"},{symbol:"OANDA:AUDUSD",label:"AUD/USD"},{symbol:"OANDA:USDCAD",label:"USD/CAD"},{symbol:"OANDA:NZDUSD",label:"NZD/USD"},{symbol:"OANDA:USDCHF",label:"USD/CHF"},{symbol:"OANDA:XAUUSD",label:"Gold (XAU/USD)"},{symbol:"OANDA:XAGUSD",label:"Silver (XAG/USD)"},{symbol:"BITSTAMP:BTCUSD",label:"Bitcoin (BTC/USD)"},{symbol:"BITSTAMP:ETHUSD",label:"Ethereum (ETH/USD)"},{symbol:"NASDAQ:NDX",label:"Nasdaq 100"},{symbol:"SP:SPX",label:"S&P 500"},{symbol:"TVC:DXY",label:"US Dollar Index"},{symbol:"NYMEX:CL1!",label:"WTI Crude Oil"},{symbol:"COMEX:GC1!",label:"Gold Futures"}];
 declare global {interface Window {TradingView?:{widget:new(options:Record<string,unknown>)=>{remove?:()=>void}}}}
@@ -14,12 +15,13 @@ function Chart({symbol,interval,theme}:{symbol:string;interval:Interval;theme:"l
  },[symbol,interval,theme,id]);return <div ref={host} className="nd-tv-chart-host"/>;
 }
 function localTime(value:string,withDate=false){const date=new Date(value);if(Number.isNaN(date.getTime()))return "Time unavailable";return new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",...(withDate?{month:"short",day:"2-digit"}:{})}).format(date);}
-export default function TradingViewWorkspace({initialLayout=4,initialTheme="dark",newsItems=[],onLayoutChange}:{initialLayout?:1|2|4|6;initialTheme?:"light"|"dark";newsItems?:InstrumentNews[];onLayoutChange?:(value:1|2|4|6)=>void}) {
- const [layout,setLayout]=useState<1|2|4|6>(initialLayout);const [interval,setInterval]=useState<Interval>("15");const [theme,setTheme]=useState<"light"|"dark">(initialTheme);const [slots,setSlots]=useState<Array<Instrument|null>>(()=>Array.from({length:initialLayout},()=>null));const [now,setNow]=useState(()=>new Date());
+export default function TradingViewWorkspace({initialLayout=4,initialTheme="dark",newsItems=[],onLayoutChange,selectedSymbols=[],onSymbolsApplied}:{initialLayout?:1|2|4|6;initialTheme?:"light"|"dark";newsItems?:InstrumentNews[];onLayoutChange?:(value:1|2|4|6)=>void;selectedSymbols?:string[];onSymbolsApplied?:()=>void}) {
+ const [layout,setLayout]=useState<1|2|4|6>(initialLayout);const [interval,setInterval]=useState<Interval>("15");const [theme,setTheme]=useState<"light"|"dark">(initialTheme);const [slots,setSlots]=useState<Array<Instrument|null>>(()=>Array.from({length:initialLayout},(_,i)=>instruments.find(x=>x.symbol===defaultSymbols[i])??null));const [now,setNow]=useState(()=>new Date());
  useEffect(()=>{setTheme(initialTheme);},[initialTheme]);
- useEffect(()=>{setLayout(initialLayout);setSlots(old=>Array.from({length:initialLayout},(_,i)=>old[i]??null));},[initialLayout]);
+ useEffect(()=>{setLayout(initialLayout);setSlots(old=>Array.from({length:initialLayout},(_,i)=>old[i]??instruments.find(x=>x.symbol===defaultSymbols[i])??null));},[initialLayout]);
+ useEffect(()=>{if(!selectedSymbols.length)return;setSlots(old=>old.map((slot,i)=>i===0?(instruments.find(x=>x.symbol===selectedSymbols[0])??slot):slot));onSymbolsApplied?.();},[selectedSymbols,onSymbolsApplied]);
  useEffect(()=>{const timer=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(timer);},[]);
- const changeLayout=(next:1|2|4|6)=>{setLayout(next);setSlots(old=>Array.from({length:next},(_,i)=>old[i]??null));onLayoutChange?.(next);};
+ const changeLayout=(next:1|2|4|6)=>{setLayout(next);setSlots(old=>Array.from({length:next},(_,i)=>old[i]??instruments.find(x=>x.symbol===defaultSymbols[i])??null));onLayoutChange?.(next);};
  const choose=(index:number,symbol:string)=>{const found=instruments.find(x=>x.symbol===symbol)??null;setSlots(old=>old.map((x,i)=>i===index?found:x));};
  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
  return <section className={"nd-tv-workspace nd-tv-"+theme}>
