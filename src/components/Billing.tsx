@@ -38,12 +38,12 @@ export default function Billing() {
     setBusy(false);await refresh();
   }
 
-  async function submitHash() {
+  async function verifyPayment(invoiceId:string, transactionHash:string) {\n    if(!supabase)return;\n    setBusy(true);setMessage("Checking the confirmed TRON blockchain…");\n    const {data,error}=await supabase.functions.invoke("verify-tron-payment",{body:{invoice_id:invoiceId,transaction_hash:transactionHash}});\n    if(error)setMessage(error.message);\n    else if(data?.status==="confirmed"){setMessage("USDT TRC20 payment verified. Your subscription is active.");if(active?.invoice_id===invoiceId)setActive({...active,status:"confirmed"});}\n    else setMessage(data?.message??"Transfer is not confirmed yet. Try again shortly.");\n    setBusy(false);await refresh();\n  }\n\n  async function submitHash() {
     if(!supabase||!active)return;
     setBusy(true);setMessage("");
     const {data,error}=await supabase.rpc("submit_payment_transaction",{p_invoice_id:active.invoice_id,p_tx_hash:hash.trim()});
     if(error)setMessage(error.message);
-    else {setMessage("Transaction hash submitted. Access remains pending until an administrator verifies the on-chain transfer.");setActive({...active,status:"submitted"});setHash("");}
+    else {setMessage("Transaction hash submitted. Checking the TRON blockchain now…");setActive({...active,status:"submitted"});setHash("");await verifyPayment(active.invoice_id,hash.trim());}
     setBusy(false);await refresh();
   }
 
@@ -54,9 +54,9 @@ export default function Billing() {
     {message&&<p className="billing-message" role="status">{message}</p>}
     {active&&<article className="invoice-card"><div className="invoice-head"><div><span className="eyebrow">PAYMENT INVOICE</span><h3>{active.plan_name} · {Number(active.amount_usdt).toFixed(2)} USDT</h3></div><span className={"invoice-status "+active.status}>{active.status}</span></div>
       <dl><div><dt>Network</dt><dd>TRON · TRC20</dd></div><div><dt>USDT contract</dt><dd>{active.token_contract}</dd></div><div><dt>Send exact amount</dt><dd>{Number(active.amount_usdt).toFixed(2)} USDT</dd></div><div><dt>Receiving address</dt><dd className="wallet-address">{active.receiving_address}<button type="button" className="copy-inline" onClick={()=>void navigator.clipboard.writeText(active.receiving_address)}>Copy</button></dd></div><div><dt>Expires</dt><dd>{new Date(active.expires_at).toLocaleString()}</dd></div></dl>
-      {active.status==="pending"&&<div className="submit-hash"><label>After sending, paste the TRON transaction hash<input value={hash} onChange={e=>setHash(e.target.value)} placeholder="64-character transaction hash" spellCheck={false}/></label><button className="button button-primary" disabled={busy||hash.trim().length!==64} onClick={()=>void submitHash()}>{busy?"Submitting…":"Submit transaction hash"}</button></div>}
+      {active.status==="submitted"&&active.invoice_id&&<button className="button button-outline" disabled={busy} onClick={()=>void verifyPayment(active.invoice_id,active.transaction_hash??"")}>Verify transfer on TRON</button>}\n      {active.status==="pending"&&<div className="submit-hash"><label>After sending, paste the TRON transaction hash<input value={hash} onChange={e=>setHash(e.target.value)} placeholder="64-character transaction hash" spellCheck={false}/></label><button className="button button-primary" disabled={busy||hash.trim().length!==64} onClick={()=>void submitHash()}>{busy?"Submitting…":"Submit transaction hash"}</button></div>}
       <p className="billing-warning">Send only USDT (TRC20) to this address. Do not send TRX or tokens on another network. A submitted hash is not proof of payment; an administrator must verify the transfer before access is activated.</p>
     </article>}
-    <div className="invoice-history"><div className="section-heading"><div><h2>Recent invoices</h2><p>Invoices for this account</p></div></div>{invoices.length===0?<p className="muted-copy">No invoices yet.</p>:<div className="invoice-list">{invoices.map(item=><div className="invoice-row" key={item.id}><span>{item.plan_id}</span><b>{Number(item.amount_usdt).toFixed(2)} USDT</b><span className={"invoice-status "+item.status}>{item.status}</span><small>{new Date(item.created_at).toLocaleString()}</small></div>)}</div>}</div>
+    <div className="invoice-history"><div className="section-heading"><div><h2>Recent invoices</h2><p>Invoices for this account</p></div></div>{invoices.length===0?<p className="muted-copy">No invoices yet.</p>:<div className="invoice-list">{invoices.map(item=><div className="invoice-row" key={item.id}><span>{item.plan_id}</span><b>{Number(item.amount_usdt).toFixed(2)} USDT</b><span className={"invoice-status "+item.status}>{item.status}</span><small>{new Date(item.created_at).toLocaleString()}</small>{item.status==="submitted"&&item.transaction_hash&&<button className="copy-inline" disabled={busy} onClick={()=>void verifyPayment(item.id,item.transaction_hash!)}>Verify on-chain</button>}</div>)}</div>}</div>
   </section>;
 }
